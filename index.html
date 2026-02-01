@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Alexis 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffe6f0; /* soft pastel pink */
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      max-width: 350px;
+      position: relative;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #ff4d6d;
+    }
+
+    img.sticker {
+      width: 120px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin: 10px;
+      background-color: #ff4d6d;
+      color: white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      color: #ff4d6d;
+      animation: float 3s linear infinite;
+    }
+
+    @keyframes float {
+      0% {transform: translateY(0);}
+      100% {transform: translateY(-500px); opacity: 0;}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img class="sticker" src="https://i.imgur.com/1Xq9BiC.png" alt="cute cat sticker">
+    <h1>Hey Alexis! 💖</h1>
+    <p>You are amazing and I just wanted to say thank you for being YOU! 🥹✨</p>
+    <button onclick="surprise()">Click for a surprise 💕</button>
+  </div>
+
+  <div class="hearts"></div>
+
+  <script>
+    function surprise() {
+      alert("🎉 Alexis, you are awesome! Sending you all the hugs and hearts 💖🐱💌");
+      spawnHearts();
+    }
+
+    function spawnHearts() {
+      const heartsContainer = document.querySelector('.hearts');
+      for(let i=0; i<20; i++){
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerText = '💖';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.fontSize = (10 + Math.random()*30) + 'px';
+        heart.style.animationDuration = (2 + Math.random()*2) + 's';
+        heartsContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+      }
+    }
+  </script>
+
+</body>
+</html>
